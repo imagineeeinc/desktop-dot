@@ -29,12 +29,15 @@ Variants {
     implicitHeight: 36
 
     property bool trayVisible: false
+    property bool trayVisiblePerm: false
     Timer {
       id: trayHideTimer
-      interval: 1500
+      interval: 3000
       repeat: false
       onTriggered: {
-        trayVisible = false
+        if (trayVisiblePerm == false) {
+          topBar.trayVisible = false
+        }
       }
     }
     surfaceFormat.opaque: false
@@ -209,10 +212,11 @@ Variants {
                 }
               }
               onEntered: {
-                topBar.trayHideTimer.stop()
+                topBar.trayVisible = true
+                trayHideTimer.stop()
               }
               onExited: {
-                topBar.trayHideTimer.restart()
+                trayHideTimer.restart()
               }
             }
           }
@@ -230,11 +234,11 @@ Variants {
         Text {
           anchors.centerIn: parent
           text: topBar.trayVisible ? "" : ""
-          color: root.rosewater
+          color: topBar.trayVisiblePerm ? root.peach : root.rosewater
           font { family: root.fontFamily; pixelSize: 20; bold: true }
           scale: topBar.trayVisible ? 0.8 : 1.0
           Behavior on scale {
-            NumberAnimation { duration: 200 }
+            NumberAnimation { duration: 500 }
           }
         }
         MouseArea {
@@ -243,13 +247,15 @@ Variants {
           hoverEnabled: true
           cursorShape: Qt.PointingHandCursor
           onClicked: {
-            topBar.trayVisible = !topBar.trayVisible
+            topBar.trayVisiblePerm = !topBar.trayVisiblePerm
+            topBar.trayVisible = topBar.trayVisiblePerm
           }
           onEntered: {
-            topBar.trayHideTimer.stop()
+            topBar.trayVisible = true
+            trayHideTimer.stop()
           }
           onExited: {
-            topBar.trayHideTimer.restart()
+            trayHideTimer.restart()
           }
         }
       }

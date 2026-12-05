@@ -38,10 +38,10 @@ PanelWindow {
   }
   Timer {
     id: hideTimer
-    interval: 1500
+    interval: 5000
     repeat: false
     onTriggered: {
-      if (!batteryMenuMouseArea.containsMouse) {
+      if (batteryMenuMouseArea.containsMouse) {
         powerProfiles.menuOpen = false;
       }
     }
@@ -54,10 +54,10 @@ PanelWindow {
       powerProfiles.menuOpen = false;
     }
     onEntered: {
-      hideTimer.stop()
+      hideTimer.restart()
     }
     onExited: {
-      hideTimer.restart()
+      hideTimer.stop()
     }
   }
   ListModel {
@@ -112,9 +112,9 @@ PanelWindow {
     }
   }
   Rectangle {
-    width: 225
+    width: 240
     implicitHeight: 181
-    x: parent.width - 225 - 16
+    x: parent.width - width - 16
     radius: 10
     color: Qt.alpha(root.base, 0.5)
     border.width: 1
