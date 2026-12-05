@@ -22,7 +22,7 @@ hl.env("QT_IM_MODULE", "fcitx")
 
 hl.env("XMODIFIERS", "@im=fcitx")
 
--- hl.env("SSH_AUTH_SOCK","$XDG_RUNTIME_DIR/ssh-agent.socket")
+hl.env("SSH_AUTH_SOCK","$XDG_RUNTIME_DIR/app/com.artemchep.keyguard/ssh-agent.sock")
 hl.env("SSH_ASKPASS","/usr/bin/ksshaskpass")
 hl.env("SSH_ASKPASS_REQUIRE","prefer")
 
