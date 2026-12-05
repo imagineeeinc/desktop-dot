@@ -11,7 +11,7 @@ mkdir -p "$CACHE_DIR"
 generate_thumbnail() {
     local input="$1"
     local output="$2"
-    magick "$input" -thumbnail "${THUMBNAIL_WIDTH}x${THUMBNAIL_HEIGHT}^" -gravity center -extent "${THUMBNAIL_WIDTH}x${THUMBNAIL_HEIGHT}" "$output"
+    magick "$input[0]" -thumbnail "${THUMBNAIL_WIDTH}x${THUMBNAIL_HEIGHT}^" -gravity center -extent "${THUMBNAIL_WIDTH}x${THUMBNAIL_HEIGHT}" "$output"
 }
 
 # Create shuffle icon thumbnail on the fly
@@ -30,7 +30,7 @@ generate_menu() {
     # echo -en "img:$SHUFFLE_ICON\x00info:!Random Wallpaper\x1fRANDOM\n"
     
     # Then add all wallpapers
-    for img in "$WALLPAPER_DIR"/*.{jpg,jpeg,png}; do
+    for img in "$WALLPAPER_DIR"/*.{jpg,jpeg,jxl,png,gif}; do
         # Skip if no matches found
         [[ -f "$img" ]] || continue
         

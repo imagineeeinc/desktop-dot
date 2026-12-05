@@ -25,7 +25,7 @@ hl.config({
     workspace_swipe_distance = 200,
     workspace_swipe_cancel_ratio = 0.2,
     workspace_swipe_forever = true,
-    workspace_swipe_direction_lock_threshold = 1920
+    workspace_swipe_direction_lock_threshold = 200
   }
 })
 
@@ -40,10 +40,18 @@ hl.gesture({
   action = "scroll_move",
 })
 hl.gesture({
-  fingers = 3,
-  direction = "pinch",
+  fingers = 2,
+  direction = "pinchin",
   mods = "SUPER",
   action = "float",
+  mode = "tile"
+})
+hl.gesture({
+  fingers = 2,
+  direction = "pinchout",
+  mods = "SUPER",
+  action = "float",
+  mode = "float"
 })
 hl.gesture({
   fingers = 4,

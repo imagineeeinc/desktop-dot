@@ -113,13 +113,14 @@ hl.bind(super("D"), hl.dsp.workspace.toggle_special("magic"))
 hl.bind(super("SHIFT+D"), hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Switch with mouse
-hl.bind(super("mouse_down"), hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(super("mouse_up"), hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(super("mouse_down"), hl.dsp.focus({ workspace = "r-1" }))
+hl.bind(super("mouse_up"), hl.dsp.focus({ workspace = "r+1" }))
 hl.bind(super("mouse_left"), hl.dsp.layout("move -col"))
 hl.bind(super("mouse_right"), hl.dsp.layout("move +col"))
 
 -- Move with mouse
 hl.bind(super("mouse:272"), hl.dsp.window.drag(), { mouse = true }) -- Move with super+left click
+hl.bind(super("mouse:274"), hl.dsp.window.drag(), { mouse = true }) -- Move with super+middle click
 hl.bind(super("mouse:273"), hl.dsp.window.resize(), { mouse = true }) -- Resize with super+right click
 hl.bind(super("Control_L"), hl.dsp.window.drag(), { mouse = true }) -- Move with super+ctrl
 hl.bind(super("ALT_L"), hl.dsp.window.resize(), { mouse = true }) -- Resize with super+alt

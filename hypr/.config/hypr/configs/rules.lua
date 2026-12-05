@@ -18,8 +18,10 @@ hl.window_rule({match={class="codium"}, opacity=0.9})
 hl.window_rule({match={class="org.gnome.Calculator"}, float=true, size={700, 620}})
 hl.window_rule({match={class=panels}, float=true, border_size=0, size={650, 550}, move=top_right, no_shadow=true, pin=true})
 hl.window_rule({match={class="org.wails.netbird"}, border_size=0, size={650, 550}, move=top_right, no_shadow=true, pin=true})
+hl.window_rule({match={class="Pangolin-client"}, border_size=0, size={700, 400}, move={"monitor_w - 500", 65}, no_shadow=true, pin=true, no_blur=true})
 hl.window_rule({match={class="wifitui"}, float=true, border_size=0, size={500, "monitor_h - 83"}, move=top_right, no_shadow=true, pin=true})
 hl.window_rule({match={class="openlogi-action-ring"}, float=true, border_size=0, no_blur=true, no_shadow=true, confine_pointer=true, move={"cursor_x-(window_w/2)", "cursor_y-(window_h/2)"}})
+hl.window_rule({match={class="org.freedesktop.impl.portal.desktop.kde"}, size={1000,700}})
 
 hl.window_rule({match={class="fusion360.exe"}, opaque=false, no_blur=true})
 
